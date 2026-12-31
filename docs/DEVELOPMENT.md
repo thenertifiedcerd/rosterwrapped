@@ -16,6 +16,8 @@ The initial source is a set of monthly XLSX workbooks supplied during developmen
 
 Potential chapters include total assignments, shift/role mix, night and weekend activity, busiest month, and consecutive-workday patterns. Only show a chapter when the source has enough validated data to support it. Do not infer clinical performance, quality, or other judgments from schedule assignments.
 
+A possible social insight is **“You were on duty with [colleague] the most.”** Count distinct dates on which both people are scheduled, and show the count as context. Confirm from the workbook structure whether “with” should mean the same date or the same shift before implementing; avoid implying simultaneous duty when the data only establishes a shared date.
+
 ## Proposed architecture
 
 ```text
@@ -77,6 +79,7 @@ Before publishing real staff data, obtain approval from the roster/data owner an
 Compute aggregates from validated assignments in a deterministic analysis module, separate from rendering. Candidate metrics:
 
 - assignments by month, shift, role, and weekday;
+- most frequent colleague by co-scheduled date, once the meaning of “on duty with” is confirmed from the roster layout;
 - night and weekend assignments, when shift labels/dates support the classification;
 - busiest month and longest consecutive-day run;
 - source coverage and data-quality notes.
@@ -109,6 +112,7 @@ Sharing should be user-initiated. Support hide-name and hide-detail options befo
 
 - Frontend, API, hosting, and database technologies.
 - Exact annual metrics and shift taxonomy.
+- Whether colleague overlap means sharing a calendar date or the same shift, and how to handle repeated names/assignments within a date.
 - How staff identities are disambiguated when surnames collide.
 - Whether recap data is regenerated at build time, imported on demand, or published as versioned aggregates.
 - Sharing formats and whether annual recaps should be retained between releases.
