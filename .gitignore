@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+# Keep source rosters and generated private data out of Git.
+/data/private/
+/data/processed/
+
+# Local tooling output
+/node_modules/
+/dist/
+/coverage/
