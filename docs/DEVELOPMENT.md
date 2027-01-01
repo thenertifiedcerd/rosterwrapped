@@ -90,6 +90,24 @@ Document each metric's input fields and counting rule. Avoid presenting missing 
 
 Sharing should be user-initiated. Support hide-name and hide-detail options before generating cards or exports. Never include the source roster, raw assignments, or private ingestion metadata in a share artifact.
 
+## Design direction
+
+- **Format:** one scrolling page with dynamic content, not a tap-through story.
+- **Screens:** works on both mobile and larger screens.
+- **Design system:** Material 3 Expressive.
+- **Typography:** oversized headlines and statistics. The prototype uses Roboto Flex.
+
+### Prototype reference
+
+A static HTML prototype with synthetic data illustrates the direction. These details are a starting point and can change.
+
+- **Colour:** light and dark Material colour schemes generated from the seed `#0d5c4b`.
+- **Shape and motion:** extra-large corners, cookie shapes and spring transitions. Reduced-motion preferences turn animation off.
+- **Calendar:** stays pinned while scrolling through all shifts, nights, weekends and the longest streak. A connected button group shows and switches the view.
+- **Layout:** one column on phones; calendar beside the text on wide screens.
+- **Chapter order:** intro, total shifts, year calendar, shift mix, busiest month, top colleague, share card.
+- **Sharing:** share card with hide-name and hide-details switches, plus a copyable summary.
+
 ## Initial development milestones
 
 1. **Inspect sample workbooks:** list layouts, sheet names, date/header patterns, cell formats, and name separators using approved data.
@@ -107,6 +125,7 @@ Sharing should be user-initiated. Support hide-name and hide-detail options befo
 - Product: a personal annual, Wrapped-style recap.
 - Deployment: public website backed by a service that keeps storage credentials server-side.
 - Access model: schedules are intentionally treated as public; surname lookup is not authentication.
+- Presentation: scrolling recap for mobile and larger screens, using Material 3 Expressive with large type.
 
 ## Not decided yet
 
